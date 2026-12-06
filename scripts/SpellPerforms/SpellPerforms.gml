@@ -255,23 +255,43 @@ function itemRightPerform() {
 			var varletters = ["z", "x", "c"]
 			for(var i = 0; i < array_length(varletters); i++) {
 				if(!ds_map_exists(buttonToSkill, varletters[i])) {
-					var _index = array_get_index(varowner.skills, varitem);
-			        if (_index != -1) {
-			            array_delete(varowner.skills, _index, 1);
-			        }
-					var newitem = createSpell(varitem.Enum, varletters[i])
-					newitem.lvl = 1
-					array_push(skills, newitem);
-					variable_instance_set(id, varname, newitem)
-					ds_map_delete(varowner.buttonToSkill, varletters[i])
-					variable_instance_set(varowner, varname, undefined)
+					recieveItem(varitem.Enum, varletters[i])
+					with(varowner) {
+						removeItem(varitem)
+					}
+					//var _index = array_get_index(varowner.skills, varitem);
+			       // if (_index != -1) {
+			        //    array_delete(varowner.skills, _index, 1);
+			        //}
+					//var newitem = createSpell(varitem.Enum, varletters[i])
+					//newitem.lvl = 1
+					//array_push(skills, newitem);
+					//variable_instance_set(id, varname, newitem)
+					//ds_map_delete(varowner.buttonToSkill, varletters[i])
+					//variable_instance_set(varowner, varname, undefined)
 					exit
 				}
 			}
 		}
 	}
 }
+function recieveItem(varEnum, varButton) {
+	var newitem = createSpell(varEnum, varButton)
+	newitem.lvl = 1
+	var varname = string_replace_all(string_lower(newitem.name), " ", "_") 
+	array_push(skills, newitem);
+	variable_instance_set(id, varname, newitem)
+}
 
+function removeItem(itemstruct) {
+	var _index = array_get_index(skills, itemstruct);
+	if (_index != -1) {
+		array_delete(skills, _index, 1);
+	}
+	var varname = string_replace_all(string_lower(itemstruct.name), " ", "_")
+	ds_map_delete(buttonToSkill, itemstruct.letter)
+	variable_instance_set(id, varname, undefined)
+}
 
 function hasteIconPerform() {
 	if(cooldown_current == 0 and owner.mana >= getManaCost()) {
@@ -485,19 +505,19 @@ function sellIconPerform() {
 
 function healthStoneIconPerform() {
 	var amountMap = getAmount()
-	var varHeal = amountMap[? "heal"]
+	var varHeal = array_first(amountMap[? "heal"])
 	with(owner) {
 		HP = min(max_HP, HP + varHeal)
-		variable_instance_remove(inst, "health_stone");
+		removeItem(other)
 	}
 }
 
 function manaStoneIconPerform() {
 	var amountMap = getAmount()
-	var varRestore = amountMap[? "restoration"]
+	var varRestore = array_first(amountMap[? "restoration"])
 	with(owner) {
-		mana = min(mana_HP, HP + varRestore)
-		variable_instance_remove(inst, "mana_stone");
+		mana = min(max_mana, HP + varRestore)
+		removeItem(other)
 	}
 }
 

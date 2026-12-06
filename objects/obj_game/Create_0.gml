@@ -13,6 +13,11 @@ global.recruitedUpgrades = []
 global.is_loading = false;
 list_jukebox = []
 array_push(list_jukebox, sound_canon, sound_darth_nader, sound_head_of_nasa, sound_guitarmass, sound_infected_mushroom_kazabubu, sound_infected_mushroom_slowly, sound_overwerk, sound_sharxpowa, sound_soulji_murder, sound_spitfire)
+list_dialogues_sounds = []
+array_push(list_dialogues_sounds, sound_nils, sound_ida, sound_lille_skutt, sound_crypt_lord_my_might, sound_crypt_lord_oblivion, 
+sound_jonathan_simping, sound_lich_king_its_is_i, sound_lich_king_obey, sound_lich,
+sound_sylvanas_let_none_survive, sound_sylvanas_time_to_even_scale, sound_lich_taste_this, sound_sakura_hjalp, sound_sakura_tack,
+sound_sakura_vad_stilig_han_ar, sound_skalman_oracle, sound_dreadlord_as_the_dark_lord_said,)
 load_state = 0;
 load_array = [];
 global.map_object_to_costs = ds_map_create() /// look row below for content!!
@@ -67,6 +72,9 @@ wave_x_list_of_lists = [wave1_x, wave2_x, wave3_x, wave4_x, wave5_x, wave6_x, wa
 wave_list = [wave1, wave2, wave3, wave4, wave5, wave6, wave7, wave8, wave9, wave10, wave11, wave12, wave13, wave14, wave15, wave16, wave17, wave18, wave19]
 
 phase = GAME_PHASES.dialogue
+
+
+dialogue_phase = DIALOGUE_PHASES.main
 lose_text = ""
 
 save = function() {
@@ -112,6 +120,11 @@ save = function() {
 		array_push(_array, _save)	
 	}
 	with(obj_soul_parent) {
+		var _save = save()
+		_save.object_ind = object_index
+		array_push(_array, _save)
+	}
+	with(obj_dialogue) {
 		var _save = save()
 		_save.object_ind = object_index
 		array_push(_array, _save)
@@ -428,6 +441,21 @@ load_create_instances = function() {
                 load(s);
             }
         }
+		
+		else if (s.object_ind == obj_dialogue) {
+
+            var _inst = instance_create_layer(
+                _x,
+                _y,
+                "ground",
+                s.object_ind
+            );
+
+            with (_inst) {
+				saveData = s;
+                load(s);
+            }
+        }
 
         // -----------------------------------------------------
         // Souls
@@ -531,6 +559,10 @@ load = function() {
     }
 
     with (obj_game_board) {
+        instance_destroy(self, false);
+    }
+	
+	with(obj_dialogue) {
         instance_destroy(self, false);
     }
 

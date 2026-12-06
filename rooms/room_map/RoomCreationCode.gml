@@ -27,7 +27,9 @@ with(footmodelOffensive) {
 instance_destroy(footmodelOffensive, false)
 instance_destroy(footmodelDefensive, false)
 
+
 instance_create_depth(0, 0, -100, obj_game)
+
 
 
 global.saveData = {}
@@ -46,7 +48,8 @@ global.saveData = {}
 //}
 
 
-scr_instance_create_at_tile_with_owner(obj_ghoul, getTile(12, 2), global.enemy)
+//////////////scr_instance_create_at_tile_with_owner(obj_ghoul, getTile(12, 2), global.enemy)
+
 //with(global.jonathan) {
 //	HP = max_HP/4
 //	repeat(9) {
@@ -71,10 +74,10 @@ scr_instance_create_at_tile_with_owner(obj_ghoul, getTile(12, 2), global.enemy)
 scr_instance_create_at_tile_with_owner(obj_footman, getTile(12, 10), global.player)
 
 with(scr_instance_create_at_tile_with_owner(obj_sakura, getTile(2, 0), global.player)) {
-	tied_up = true
+	tied_up = false
 	
-	var var_alt_list = tile.occupants[?altitude]
-	tile.occupants[?altitude] = array_filter(var_alt_list, function(value, index) {return value != id})
+	//var var_alt_list = tile.occupants[?altitude]
+	//tile.occupants[?altitude] = array_filter(var_alt_list, function(value, index) {return value != id})
 }
 
 //scr_instance_create_at_tile_with_owner(obj_valkyrie, getTile(7, 15), global.player)
@@ -82,8 +85,13 @@ with(scr_instance_create_at_tile_with_owner(obj_sakura, getTile(2, 0), global.pl
 with(scr_instance_create_at_tile_with_owner(obj_ida, getTile(10, 14), global.player))
 {
 	health_stone = createSpell(SPELLS.health_stone, "z")
+	recieveItem(SPELLS.mana_stone, "x")
 	health_stone.lvl = 1
 	array_push(skills, health_stone)
+	damage = 100
+	accuracy = 10
+	max_HP = 1000
+	HP = 1000
 //repeat(10) {
 //	scr_level_up()
 //}
@@ -119,8 +127,13 @@ assignTrollTerritory(troll_priest2, buddies)
 assignTrollTerritory(troll_trapper1, buddies)
 assignTrollTerritory(troll_trapper2, buddies)
 assignTrollTerritory(troll_warlord, buddies)
+assignTrollTerritory(global.sakura, buddies)
 
-
+var vra = camera_get_view_height(view_camera[0])
+var cam = camera_get_view_y(view_camera[0])
+instance_create_layer(camera_get_view_width(view_camera[0])/2, 7/8 * camera_get_view_height(view_camera[0]), "hud", obj_dialogue)
+var speaker = global.dialogue.list_of_dialogue_speaker[global.dialogue.dialogue_number]
+audio_play_sound(speaker.sound, 0, 0)
 
 function assignTrollTerritory(var_inst, buddies) {
 	with(var_inst) {
@@ -144,11 +157,7 @@ with(hungry_hungry_lizard) {
 	scr_eat_enemy(global.nils)
 }
 
-global.ida_dialogue = instance_create_depth(camera_get_view_width(view_camera[0])/2, 7/8 * camera_get_view_height(view_camera[0]), 0, obj_ida_dialogue)
-global.lille_skutt_dialogue = instance_create_depth(camera_get_view_width(view_camera[0])/2, 7/8 * camera_get_view_height(view_camera[0]), 0, obj_lille_skutt_dialogue)
-var vra = camera_get_view_height(view_camera[0])
-var cam = camera_get_view_y(view_camera[0])
-global.dialogue = instance_create_layer(camera_get_view_width(view_camera[0])/2, 7/8 * camera_get_view_height(view_camera[0]), "hud", obj_dialogue)
+
 global.cursor = instance_create_depth(0, 0, 0, obj_cursor)
 
 //Ditt beställningsnummer är:970405

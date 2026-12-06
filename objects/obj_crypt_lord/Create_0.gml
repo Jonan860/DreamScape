@@ -1,4 +1,5 @@
 event_inherited()
+
 movement_cost = 3 * room_speed
 attack_cost = 1.5 * room_speed
 max_action_bar = 3 * room_speed

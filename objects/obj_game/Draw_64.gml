@@ -18,7 +18,16 @@ if(room = room_map and global.is_loading == false) {
 		with(global.dialogue) {
 			var var_upper_left_corner_x = camera_get_view_x(view_camera[0])
 			var var_upper_left_corner_y = camera_get_view_y(view_camera[0])
-			string_to_draw = list_of_dialogue_strings[dialogue_number]
+			switch(global.game.dialogue_phase) {
+				case DIALOGUE_PHASES.main : 
+					string_to_draw = list_of_dialogue_strings[dialogue_number];
+					var var_speaker = list_of_dialogue_speaker[dialogue_number]; 
+					var var_audience = list_of_audience[dialogue_number]; break;
+				case DIALOGUE_PHASES.sakura_rescue : 
+					string_to_draw = list_of_sakura_strings[dialogue_number_sakura_rescue];
+					var var_speaker = list_of_sakura_speaker[dialogue_number_sakura_rescue]; 
+					var var_audience = list_of_audience_sakura[dialogue_number_sakura_rescue]; break;
+			}
 			draw_sprite(spr_dialogue_box, -1, x, y)
 			var var_oldvalign = draw_get_valign()
 			var var_oldhalign = draw_get_halign()
@@ -29,20 +38,25 @@ if(room = room_map and global.is_loading == false) {
 			draw_text_ext_transformed(x, y, string_to_draw, var_string_height, var_string_width / 2, 2, 2, 0)
 			draw_set_valign(var_oldvalign)
 			draw_set_halign(var_oldhalign)
-			var var_speaker = list_of_dialogue_speaker[dialogue_number]
+			
+			var side_character_offset = 2 * sprite_get_width(spr_dialogue_box)
+			var x_offset_speaker = var_speaker.priority < var_audience.priority ? 0: side_character_offset
+			
 			with(var_speaker) {
-				draw_self()
+				var var_sprite =  owner == noone ? sprite : owner.sprite_index
+				draw_sprite_ext(var_sprite, 0, x + x_offset_speaker, y, sprite_width/ sprite_get_width(var_sprite),  sprite_height / sprite_get_height(var_sprite), 0, c_white, 1)
 			}
-			var var_list_of_audience = list_of_list_of_audience[dialogue_number]
-			var var_number_of_audiences = array_length(var_list_of_audience)
-			for(var i = 0; i <= var_number_of_audiences - 1; i++) {
-				var var_audience = var_list_of_audience[i]
-				with(var_audience) {	
-					image_blend = c_gray
-					draw_self()
-					image_blend = c_white
-				}
+			
+		
+			var x_offset_audience = var_speaker.priority < var_audience.priority ? side_character_offset : 0
+			
+			with(var_audience) {	
+				var var_sprite =  owner == noone ? sprite : owner.sprite_index
+				image_blend = c_gray
+				draw_sprite_ext(var_sprite, 0, x + x_offset_audience, y, sprite_width / sprite_get_width(var_sprite),  sprite_height / sprite_get_height(var_sprite), 0, image_blend, 1)
+				image_blend = c_white
 			}
+			
 		}
 	}
 

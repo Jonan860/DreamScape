@@ -18,14 +18,7 @@ if(!eaten and !tied_up and phase != UNIT_PHASES.gosing) {
 		draw_sprite_ext(spr_slow, image_index, x, y, varXscale2, varYscale2, 0, -1, 1)
 	}
 	
-	if(object_is_ancestor(object_index, obj_hero)) {
-		for(var i = 0; i < array_length(inventory); i++) {
-			var varXscale2 = sprite_get_width(spr_hexagon_pink)/sprite_get_width(spr_slow)
-		var varYscale2 = sprite_get_height(spr_hexagon_pink)/sprite_get_height(spr_slow)
-		draw_sprite_ext(spr_slow, image_index, x, y, varXscale2, varYscale2, 0, -1, 1)
-		}
-	}
-	
+
 	
 	image_alpha = altitude == ALTITUDES.invisible ? 0.5 : 1
 	if(!scr_is_debuffed(SPELLS.polymorph)){

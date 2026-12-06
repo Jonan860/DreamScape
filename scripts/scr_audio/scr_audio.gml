@@ -16,3 +16,26 @@ function scr_audio() {
 	
 	audio_stop_all() //debug comfort
 }
+
+function scr_audio_ducking() {
+    var _target_volume = 1;
+
+    // Check if dialogue is playing
+    for(var i = 0; i <= array_length(list_dialogues_sounds - 1); i++) {
+		var var_music = list_dialogues_sounds[i]
+		if(audio_is_playing(var_music)) {
+			_target_volume = 0.2;
+		}
+    }
+
+    // Smoothly transition the music volume
+    for (var i = 0; i < array_length(list_jukebox); i++) {
+        var _music = list_jukebox[i];
+
+        if (audio_is_playing(_music)) {
+            var _current = audio_sound_get_gain(_music);
+
+            audio_sound_gain(_music, lerp(_current, _target_volume, 0.05), 0);
+        }
+    }
+}

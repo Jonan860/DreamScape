@@ -83,6 +83,9 @@ function scr_death() {
 				//array_remove_value(altitude_list, other.id)
 				_altitude_list = array_filter(_altitude_list, function(value, index) {return value != other.id})
 				array_push(_altitude_list, id)
+				global.game.phase =  GAME_PHASES.dialogue
+				audio_play_sound(global.nils_dialogue.sound, 0, 0)
+				global.game.dialogue_phase = DIALOGUE_PHASES.main
 			}
 		}	
 		if(global.tile_selected != noone) {

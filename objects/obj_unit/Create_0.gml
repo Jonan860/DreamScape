@@ -244,8 +244,10 @@ save = function() {
 	s.x = x; s.y = y
 	if(variable_instance_exists(id, "skills")) {
 		s.skillLevels = []
+		s.skillsEnum = []
 		for(var i = 0; i < array_length(skills); i++) {
 			array_push(s.skillLevels, skills[i].lvl)
+			array_push(s.skillsEnum, skills[i].Enum)
 		}
 	}
 	if(variable_instance_exists(id, "summon_time_left")) {
@@ -344,10 +346,20 @@ load = function(s) {
 		}
 	}
 	if(variable_instance_exists(id, "skills")) {
-		for(var i = 0; i < array_length(skills); i++) {
-			skills[i].lvl = 0
-			repeat(s.skillLevels[i]) {
-				skills[i].level_up() 
+		
+		var varitembuttons = ["z", "x", "c"]
+		for(var i = 0; i < array_length(s.skillsEnum); i++) {
+				
+			if(array_contains([SPELLS.health_stone , SPELLS.mana_stone], s.skillsEnum[i])) {
+				recieveItem(s.skillsEnum[i], varitembuttons[0])
+				array_delete(varitembuttons, 0, 1)
+			} 
+			else 
+			{	
+				skills[i].lvl = 0
+				repeat(s.skillLevels[i]) {
+					skills[i].level_up()
+				}
 			}
 		}
 	}

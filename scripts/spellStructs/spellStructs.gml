@@ -140,7 +140,7 @@ function spellToAmount(spell) {
 		case SPELLS.health_stone : 
 			var mapp = ds_map_create()
 			ds_map_add(mapp, "heal", [150]) //acc = 3
-			ds_map_add(mapp, "regen", [0.5])
+			ds_map_add(mapp, "regen", [0.25])
 			return mapp  // per distance
 		case SPELLS.mana_stone : 
 			var mapp = ds_map_create()
@@ -849,7 +849,7 @@ function spellToInfo(spell) {
 	   case SPELLS.mana_stone : 
 									var amountList = getAmount()
 									var varregen = array_first(amountList[? "regen"])
-									var varrestoration = array_first(amountList[? "heal"])
+									var varrestoration = array_first(amountList[? "restoration"])
 									return "Increases the mana regeneration rate of the Hero by " + string(varregen) + " % when worn. Can be consumed for " + string(varrestoration) + " mana."
 	   
 		

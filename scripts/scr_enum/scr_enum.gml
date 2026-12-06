@@ -37,6 +37,11 @@ enum GAME_PHASES {
 	dialogue
 }
 
+enum DIALOGUE_PHASES {
+	main,
+	sakura_rescue,
+}
+
 enum ELEMENTS {
 	normal,
 	nature,
