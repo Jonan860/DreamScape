@@ -17,7 +17,8 @@ list_dialogues_sounds = []
 array_push(list_dialogues_sounds, sound_nils, sound_ida, sound_lille_skutt, sound_crypt_lord_my_might, sound_crypt_lord_oblivion, 
 sound_jonathan_simping, sound_lich_king_its_is_i, sound_lich_king_obey, sound_lich,
 sound_sylvanas_let_none_survive, sound_sylvanas_time_to_even_scale, sound_lich_taste_this, sound_sakura_hjalp, sound_sakura_tack,
-sound_sakura_vad_stilig_han_ar, sound_skalman_oracle, sound_dreadlord_as_the_dark_lord_said,)
+sound_sakura_vad_stilig_han_ar, sound_skalman_oracle, sound_dreadlord_as_the_dark_lord_said, sound_sakura_forstaeligt, sound_sakura_ha_det_sa_bra,
+sound_skalman_earth_mother, sound_skalman_huff_puff, sound_skalman_im_redy, sound_skalman_precily)
 load_state = 0;
 load_array = [];
 global.map_object_to_costs = ds_map_create() /// look row below for content!!

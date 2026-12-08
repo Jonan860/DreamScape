@@ -1,5 +1,12 @@
 if(room = room_map) {
-	if(phase = GAME_PHASES.dialogue) {
+	var dialog_is_playing = false
+	//for(var i = 0; i < array_length(list_dialogues_sounds); i++) {
+		//if(audio_is_playing(list_dialogues_sounds[i])) {
+		//	dialog_is_playing = true
+		//	break;
+	//	}
+	//}
+	if(phase = GAME_PHASES.dialogue and !dialog_is_playing ) {
 		switch(global.game.dialogue_phase) {
 			case DIALOGUE_PHASES.main: 
 				if(scr_is_it_time_for_battle(global.dialogue.dialogue_number)) {

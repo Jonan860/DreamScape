@@ -138,7 +138,7 @@ insert_dialog(global.sakura_dialogue, "Jag stannar här, ha det så bra ni tre!"
 insert_dialog(global.skalman_dialogue, "Håll i er för bövelen! Och kör försiktigt!", global.ida_dialogue, sound_skalman_earth_mother)
 
 
-list_of_dialogue_numbers_where_dialogue_change_to_battle_phase = [99,99,99,99,99,99]//[5, 7, 9, 11, 13, 30]
+list_of_dialogue_numbers_where_dialogue_change_to_battle_phase = [5, 7, 9, 11, 13, 30]
 
 
 

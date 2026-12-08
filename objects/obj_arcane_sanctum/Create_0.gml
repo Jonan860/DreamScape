@@ -15,9 +15,9 @@ tile = noone
 
 max_HP = 400
 HP = max_HP
-base_armor = [1]
+base_armor = 1 //[1]
 armor = base_armor
-armor_coverage = [100]
+//armor_coverage = [100]
 element = ELEMENTS.fortified //fortified later maybe
 
 sorc = createSpell(SPELLS.buildSorceress, "q")

@@ -488,8 +488,9 @@ function invisibilityShouldIconPerform() {return global.player.sorceress_has_inv
 
 
 
-function healRightPerform(varTile = global.clicked_tile) {
-		var varTarget = array_first(varTile.occupants[? global.clicked_alt])
+function healRightPerform(varTile = global.clicked_tile, varAltitude = global.clicked_alt) {
+		
+		var varTarget = array_first(varTile.occupants[? varAltitude])
 		instance_create_depth(varTarget.x, varTarget.y, varTarget.depth - 1, obj_heal_animator, {target : varTarget, owner : other})
 }
 

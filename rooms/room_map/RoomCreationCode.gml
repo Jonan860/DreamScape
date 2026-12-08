@@ -48,7 +48,7 @@ global.saveData = {}
 //}
 
 
-//////////////scr_instance_create_at_tile_with_owner(obj_ghoul, getTile(12, 2), global.enemy)
+scr_instance_create_at_tile_with_owner(obj_ghoul, getTile(12, 2), global.enemy)
 
 //with(global.jonathan) {
 //	HP = max_HP/4
@@ -74,7 +74,7 @@ global.saveData = {}
 scr_instance_create_at_tile_with_owner(obj_footman, getTile(12, 10), global.player)
 
 with(scr_instance_create_at_tile_with_owner(obj_sakura, getTile(2, 0), global.player)) {
-	tied_up = false
+	tied_up = true
 	
 	//var var_alt_list = tile.occupants[?altitude]
 	//tile.occupants[?altitude] = array_filter(var_alt_list, function(value, index) {return value != id})
@@ -84,17 +84,7 @@ with(scr_instance_create_at_tile_with_owner(obj_sakura, getTile(2, 0), global.pl
 
 with(scr_instance_create_at_tile_with_owner(obj_ida, getTile(10, 14), global.player))
 {
-	health_stone = createSpell(SPELLS.health_stone, "z")
-	recieveItem(SPELLS.mana_stone, "x")
-	health_stone.lvl = 1
-	array_push(skills, health_stone)
-	damage = 100
-	accuracy = 10
-	max_HP = 1000
-	HP = 1000
-//repeat(10) {
-//	scr_level_up()
-//}
+	
 }
 scr_instance_create_at_tile_with_owner(obj_nils, getTile(18, 2), global.player)
 

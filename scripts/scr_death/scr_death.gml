@@ -78,6 +78,7 @@ function scr_death() {
 		if(object_index == obj_hungry_hungry_lizard) {
 			with(object_in_stomach) {
 				eaten = 0
+				recieveItem(SPELLS.health_stone, "z")
 				tile = other.tile
 				x = other.x; y = other.y
 				//array_remove_value(altitude_list, other.id)

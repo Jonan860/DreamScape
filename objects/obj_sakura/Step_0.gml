@@ -6,6 +6,7 @@ if(tied_up) {
 			global.game.dialogue_phase = DIALOGUE_PHASES.sakura_rescue
 			audio_play_sound(sound_sakura_hjalp, 0, 0)
 		} else if(has_spoken_tied and array_length(creep_buddies) == 0) {
+			recieveItem(SPELLS.mana_stone, "x")
 			tied_up = false
 			sprite_index = list_level_sprites[lvl]
 			global.game.phase = GAME_PHASES.dialogue

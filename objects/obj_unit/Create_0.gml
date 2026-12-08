@@ -52,15 +52,15 @@ if(variable_instance_exists(id, "owner") and owner == global.player and !object_
 	sell.lvl = 1;
 }
 gosas = false
-armor_coverage = []
-armor = []
-function averageArmor() {
-	var varAverage = 0
-	for(var i = 0; i < array_length(armor_coverage); i++) {
-		varAverage += armor_coverage[i] * armor[i] / 100
-	}
-	return varAverage
-}
+//armor_coverage = []
+armor = 0
+//function averageArmor() {
+//	var varAverage = 0
+//	for(var i = 0; i < array_length(armor_coverage); i++) {
+//		varAverage += armor_coverage[i] * armor[i] / 100
+//	}
+//	return varAverage
+//}
 list_of_active_debuff_structs = []
 list_of_active_buff_structs = []
 eaten = 0

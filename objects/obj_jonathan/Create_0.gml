@@ -10,9 +10,9 @@ max_HP = 150
 HP_regeneration_rate = 1
 
 damage = 10
-base_armor = [5, 3, 0]
+base_armor = 5 //[5, 3, 0]
 armor = base_armor
-armor_coverage = [50, 25, 25]
+//armor_coverage = [50, 25, 25]
 piercing = 3
 accuracy = 1
 base_accuracy = 1

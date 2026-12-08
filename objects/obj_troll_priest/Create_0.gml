@@ -8,9 +8,9 @@ HP = 200
 max_HP = 200
 HP_regeneration_rate = 0.1
 damage = 3
-base_armor = [1, 0]
+base_armor = 1 //[1, 0]
 armor = base_armor
-armor_coverage = [50, 50]
+//armor_coverage = [50, 50]
 piercing = 2
 base_accuracy = 1
 accuracy = 1
@@ -37,16 +37,16 @@ attack_target = function() {attack_target_magic_projectile(c_yellow)}
 ai = function() {
 	if(imba_heal.canPerform() and imba_heal.autocast ) {
 	 
-	var abolish_target = scr_find_spell_target(abolish_magic)
+		var abolish_target = scr_find_spell_target(abolish_magic)
 	 
-	 if(abolish_target != noone ) {
-		abolish_magic.rightPerform(abolish_target.tile)
-	 } else {
-		var healTarget = scr_find_spell_target(imba_heal)
-		if(healTarget != noone) {
-			imba_heal.rightPerform(healTarget.tile)
+		if(abolish_target != noone ) {
+			abolish_magic.rightPerform(abolish_target.tile)
+		} else {
+			var healTarget = scr_find_spell_target(imba_heal)
+			if(healTarget != noone) {
+			imba_heal.rightPerform(healTarget.tile, healTarget.altitude)
+			}
 		}
-	 }
 	}
 }
 
